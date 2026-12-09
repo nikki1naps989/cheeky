@@ -28,13 +28,16 @@ folder. It comes back as a reviewable draft plus a ready-to-finish project for a
 | `NN-name.srt`, `captions.ass` | Captions |
 | `manifest.json` (job folder) | What Marketing HQ reads |
 
-## Setup (one time, on the computer that runs it)
+## Setup (one time, on your Mac)
+
+Needs Google Drive for Desktop installed and signed in. Then:
 
 ```bash
-brew install ffmpeg            # Mac; Windows: winget install ffmpeg
-pip install -r requirements.txt
-ant auth login                 # or set ANTHROPIC_API_KEY
+bash setup-mac.sh "$HOME/Library/CloudStorage/GoogleDrive-<you>/My Drive/Video Studio"
 ```
+
+This installs FFmpeg and the Python packages, creates the folders, signs in to Claude once
+(`ant auth login`, or set `ANTHROPIC_API_KEY`), and starts the watcher at every login.
 
 ## Use
 
@@ -54,6 +57,17 @@ One file by hand:
 ```bash
 python -m studio process take.mov --brand nikki --brief "why you're always tired"
 ```
+
+## How it connects to Marketing HQ
+
+- The weekday **Marketing Manager daily run** reads new `manifest.json` files from
+  `2 - Ready for review` and adds a card to the **Video Studio** board in Marketing HQ.
+- Your choice on each card flows back:
+  - **Approve** → the daily run schedules it in Blotato.
+  - **Send to editor** → the clip folder is shared with your finishing editor; their final file
+    comes back as a **Final check** card.
+  - **Request changes** → the daily run writes `changes.json` into the job folder; this watcher
+    re-edits with your notes and the new draft comes back for review.
 
 ## Brands
 

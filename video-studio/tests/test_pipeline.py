@@ -98,3 +98,18 @@ def test_end_to_end_render(tmp_path, source):
     assert len(root.findall(".//sequence/marker")) == 2
     brief = (cdir / "EDITOR-BRIEF.md").read_text()
     assert "tired mom on couch" in brief and "The real reason you're exhausted." in brief
+
+
+def test_change_request_loop(tmp_path, source):
+    from studio.cli import handle_changes
+    review = tmp_path / "review"
+    (tmp_path / "plan.json").write_text(json.dumps(PLAN))
+    (tmp_path / "tr.json").write_text(json.dumps(TR))
+    job = process(source, "nikki", review, transcript=tmp_path / "tr.json", plan_file=tmp_path / "plan.json",
+                  log=lambda *_: None)
+    (job / "changes.json").write_text(json.dumps({"notes": [{"text": "cut the CTA", "at": 3.1}]}))
+    handle_changes(review, planner="heuristic")
+    m = json.loads((job / "manifest.json").read_text())
+    assert m["revision"] == 2 and "cut the CTA" in m["brief"] and "at 3.1s" in m["brief"]
+    assert not (job / "changes.json").exists() and list(job.glob("changes.done-*.json"))
+    assert len(m["clips"]) == 1 and (job / m["clips"][0]["folder"]).exists()

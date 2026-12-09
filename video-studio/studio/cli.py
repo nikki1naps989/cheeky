@@ -33,6 +33,26 @@ def _stable(p: Path, wait: float = 5.0) -> bool:
     return p.exists() and p.stat().st_size == a and a > 0
 
 
+def handle_changes(review: Path, planner: str) -> None:
+    """Marketing HQ 'Request changes' → the daily run drops changes.json in the job folder → re-edit."""
+    for req in sorted(review.glob("*/changes.json")):
+        job = req.parent
+        try:
+            notes = json.loads(req.read_text())
+            notes = notes.get("notes", notes) if isinstance(notes, dict) else notes
+            m = json.loads((job / "manifest.json").read_text())
+            src = Path(m["source_path"])
+            print(f"↻ changes for {job.name}: {len(notes)} note(s)")
+            process(src, m["brand"], review, brief=m.get("brief", ""), planner=planner,
+                    job_dir=job, revision_notes=notes)
+            req.rename(job / f"changes.done-{int(time.time())}.json")
+            print("  ✓ new draft ready")
+        except Exception as e:
+            (job / "changes.ERROR.txt").write_text(f"{e}\n\n{traceback.format_exc()}")
+            req.rename(job / f"changes.failed-{int(time.time())}.json")
+            print(f"  ✗ {e}", file=sys.stderr)
+
+
 def cmd_watch(a) -> None:
     root = Path(a.root).expanduser()
     inbox, review, done = root / "1 - Drop videos here", root / "2 - Ready for review", root / "_processed"
@@ -58,6 +78,7 @@ def cmd_watch(a) -> None:
                 except Exception as e:  # keep watching; leave an error note next to the file
                     vid.with_suffix(".ERROR.txt").write_text(f"{e}\n\n{traceback.format_exc()}")
                     print(f"  ✗ {e}", file=sys.stderr)
+        handle_changes(review, a.planner)
         time.sleep(a.every)
 
 

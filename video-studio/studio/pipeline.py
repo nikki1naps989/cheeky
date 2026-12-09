@@ -23,17 +23,29 @@ def slug(s: str) -> str:
 
 def process(video: Path, brand_key: str, out_root: Path, *, brief: str = "", fmt: str = "vertical",
             transcript: Path | None = None, plan_file: Path | None = None, planner: str = "claude",
-            max_clips: int = 3, whisper_model: str = "small.en", log=print) -> Path:
+            max_clips: int = 3, whisper_model: str = "small.en", job_dir: Path | None = None,
+            revision_notes: list[dict] | None = None, log=print) -> Path:
     t0 = time.time()
     video = Path(video)
     brand = Brand.load(brand_key)
     info = probe(video)
-    job = out_root / f"{datetime.now():%Y-%m-%d}_{slug(video.stem)}"
+    job = job_dir or out_root / f"{datetime.now():%Y-%m-%d}_{slug(video.stem)}"
     job.mkdir(parents=True, exist_ok=True)
+    revision = 1
+    if revision_notes:
+        old = job / "manifest.json"
+        revision = (json.loads(old.read_text()).get("revision", 1) + 1) if old.exists() else 2
+        notes = "; ".join((f"at {n['at']:.1f}s of the previous draft: " if n.get("at") is not None else "") + n["text"]
+                          for n in revision_notes)
+        brief = (brief + "\n" if brief else "") + f"REVISION {revision}. The creator reviewed the last draft and asked: {notes}"
+        for old_clip in job.glob("[0-9][0-9]-*"):
+            shutil.rmtree(old_clip, ignore_errors=True)
     log(f"[1/5] {video.name}: {info.width}x{info.height} {info.fps:.2f}fps {info.duration:.1f}s")
 
     if transcript:
         tr = load_transcript(transcript)
+    elif (job / "transcript.json").exists():
+        tr = load_transcript(job / "transcript.json")
     else:
         log("[2/5] Transcribing…")
         tr = transcribe(video, job, whisper_model)
@@ -72,7 +84,8 @@ def process(video: Path, brand_key: str, out_root: Path, *, brief: str = "", fmt
                 "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "summary": plan.summary, "quality_flags": plan.quality_flags,
                 "compliance_flags": plan.compliance_flags, "reshoot_suggestions": plan.reshoot_suggestions,
-                "clips": clips_meta, "status": "Your review", "processing_seconds": round(time.time() - t0, 1)}
+                "clips": clips_meta, "status": "Your review", "revision": revision,
+                "source_path": str(video.resolve()), "processing_seconds": round(time.time() - t0, 1)}
     (job / "manifest.json").write_text(json.dumps(manifest, indent=1))
     for tmp in job.glob("audio16k.wav"):
         tmp.unlink()
