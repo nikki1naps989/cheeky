@@ -87,7 +87,7 @@ def main(argv=None) -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     pr = sub.add_parser("process", help="edit one video")
     pr.add_argument("video")
-    pr.add_argument("--brand", required=True, help="nikki | vital-minds | unfiltered-woman | maternal-minds")
+    pr.add_argument("--brand", required=True, help="nikki | vital-minds | unfiltered-woman")
     pr.add_argument("--out", default="output")
     pr.add_argument("--brief", default="", help="what the video is about / what you want")
     pr.add_argument("--format", default="vertical", choices=["vertical", "horizontal", "square"])

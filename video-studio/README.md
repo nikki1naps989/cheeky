@@ -48,7 +48,7 @@ python -m studio watch "~/Google Drive/My Drive/Video Studio"
 ```
 
 It creates `1 - Drop videos here/` — make one subfolder per brand (`nikki`, `vital-minds`,
-`unfiltered-woman`, `maternal-minds`) and drop videos in. Optional: a `.txt` with the same name
+`unfiltered-woman`) and drop videos in. Optional: a `.txt` with the same name
 as the video tells the editor what you want ("ADHD morning routine, make it funny").
 Results appear in `2 - Ready for review/`.
 

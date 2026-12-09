@@ -14,7 +14,7 @@ brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
 python3 -m venv "$HERE/.venv"
 "$HERE/.venv/bin/pip" install -q -r "$HERE/requirements.txt"
 
-mkdir -p "$ROOT/1 - Drop videos here"/{nikki,vital-minds,unfiltered-woman,maternal-minds} \
+mkdir -p "$ROOT/1 - Drop videos here"/{nikki,vital-minds,unfiltered-woman} \
          "$ROOT/2 - Ready for review" "$ROOT/_processed"
 
 # Claude sign-in for the edit planner (opens a browser once). Or put ANTHROPIC_API_KEY in ~/.zshrc.
