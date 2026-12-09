@@ -1,0 +1,6 @@
+# Core: Claude edit planning
+anthropic>=1.0
+# Transcription with word timestamps (runs on your computer; downloads a model on first run)
+faster-whisper>=1.0
+# Tests
+pytest

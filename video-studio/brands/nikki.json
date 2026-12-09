@@ -1,0 +1,16 @@
+{
+  "name": "Nikki Napolitano Therapy",
+  "handle": "@nikki_napolitano_therapy",
+  "voice": "Warm, direct, a little funny. Talks like a therapist friend, not a textbook. Short sentences. Validating first, then practical.",
+  "audience": "Women and moms navigating anxiety, ADHD, burnout and relationships; therapists building a private practice.",
+  "cta": "Follow for more real-talk mental health.",
+  "do_not": [
+    "No client stories, names or identifying details",
+    "No diagnosis or treatment promises ('this will cure your anxiety')",
+    "No crisis advice without pointing to 988"
+  ],
+  "caption": {"font": "Inter", "size": 78, "primary": "#FFFFFF", "highlight": "#F2C14E", "outline": "#000000", "outline_width": 5, "words_per_line": 3, "position_pct": 0.64},
+  "punch_in": 1.12,
+  "loudness_lufs": -14.0,
+  "_todo": "Colours and font are placeholders until we pull your real brand kit."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "The Unfiltered Woman",
+  "handle": "@the.unfiltered.woman",
+  "voice": "Bold, unfiltered, funny, a bit spicy. Says the quiet part out loud.",
+  "audience": "Women 28-45 tired of pretending everything is fine.",
+  "cta": "Follow if you felt that.",
+  "do_not": ["No client information", "No medical claims"],
+  "caption": {"font": "Inter", "size": 84, "primary": "#FFFFFF", "highlight": "#FF5A7A", "outline": "#000000", "outline_width": 6, "uppercase": true, "words_per_line": 2, "position_pct": 0.62},
+  "punch_in": 1.15,
+  "loudness_lufs": -14.0,
+  "_todo": "Colours and font are placeholders until we pull your real brand kit."
+}
