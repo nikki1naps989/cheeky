@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Life headquarters</title>
-<meta name="claude:search" content="A personal life planner and dashboard with sparkling diamonds and six color looks to pick from, such as pink, emerald, sapphire and light blush. Track work and home projects with steps, to-dos, a calendar with countdowns, daily habits, routines, bills, savings, yearly goals and a photo vision board. Similar to a life planner, home hub or project tracker.">
+<meta name="claude:search" content="A personal life planner and dashboard in blush, cream, gold and black with script lettering and a drawn desk scene, plus other color looks to pick from. Track work and home projects with steps, to-dos, a calendar with countdowns, daily habits, routines, bills, savings, yearly goals and a photo vision board. Similar to a life planner, home hub or project tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Sacramento&display=swap">
 <style>
 :root{--bg:#36062b;--card:#6f1450;--card2:#571040;--line:#c4508f;--ink:#fff5fa;--soft:#f6c6de;--pink:#d91c86;--hot:#ff7cc0;--orange:#b83a08;--gold:#ffc46b;--tile:#7d1762;--edge:#f0853c;--h1:#c3127d;--h2:#d3185f;--h3:#dc5a08;--rule:#a53c78;--track:#3d0730;--ring:#a83f7c;--deep:#6b0f49;--bar2:#ff9d4a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:130px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:Georgia,Gelasio,"Times New Roman",serif;line-height:1.1;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,6vw,50px);font-weight:500}h2{font-size:23px}h3{font-size:18px}p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
@@ -16,17 +17,17 @@ button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12p
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
 .wrap{max-width:1240px;margin:auto;padding-inline:16px}
-.top{display:flex;align-items:center;gap:4px;padding-top:10px}.top b{flex:1;font:700 20px Georgia,Gelasio,serif}
+.top{display:flex;align-items:center;gap:4px;padding-top:10px}.top b{flex:1;font:700 20px "Playfair Display",Georgia,serif}
 .ic{width:44px;display:inline-grid;place-items:center;color:var(--soft)}.ic:hover{background:#8882;color:var(--ink)}
 .btn{background:var(--pink);padding:0 16px;font-weight:600;color:#fff;white-space:nowrap}.btn:hover{filter:brightness(1.12)}
-.btn.white{background:#fff;color:var(--deep)}.btn.ghost{background:none;color:inherit;border:1.5px solid currentColor}.btn.ghost:hover{background:#8883}
+.btn.white{background:var(--cta);color:var(--ctk)}.btn.ghost{background:none;color:inherit;border:1.5px solid currentColor}.btn.ghost:hover{background:#8883}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
 nav a{flex:none;color:var(--soft);text-decoration:none;padding:10px 13px;border-radius:12px;font-weight:600;font-size:15px}
 nav a:hover{color:var(--ink)}nav a[aria-current]{background:var(--card);color:var(--ink)}
 main{padding-block:18px 70px;display:grid;gap:16px}
-.hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,46px);min-height:270px;display:grid;align-items:center;background:linear-gradient(100deg,var(--h1) 0,var(--h2) 52%,var(--h3) 100%);color:#fff}
-.hero>div{position:relative;z-index:1;max-width:min(58%,560px);display:grid;gap:12px}.hero p{font-size:17px}
-.hero svg.art{position:absolute;right:0;top:0;height:100%;width:52%}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,46px);min-height:270px;display:grid;align-items:center;background:linear-gradient(100deg,var(--h1) 0,var(--h2) 52%,var(--h3) 100%);color:var(--hink)}
+.hero>div{position:relative;z-index:1;max-width:min(58%,560px);display:grid;gap:12px}.hero p{font-size:17px}.hero em{display:block;font:400 clamp(66px,11vw,104px)/.95 Sacramento,"Snell Roundhand",cursive;color:var(--nm);padding:4px 8px 0 0;overflow-wrap:anywhere}
+.hero svg.art{position:absolute;right:0;top:0;height:100%;width:52%;overflow:visible}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tile{background:var(--tile);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:grid;gap:4px;align-content:start;font-size:14px;color:#fff}
@@ -42,7 +43,7 @@ main{padding-block:18px 70px;display:grid;gap:16px}
 .it .t{flex:1;overflow-wrap:anywhere}.it .t b{display:block;font-weight:600;line-height:1.35}.it small,.sub{font-size:14px;color:var(--soft)}
 .it .ic{width:38px;margin-left:-6px}.done b{text-decoration:line-through;opacity:.75}
 .cd{color:var(--gold)!important;font-weight:600}
-.date{flex:none;color:#fff;width:50px;border-radius:12px;background:var(--orange);text-align:center;padding:6px 0;font-size:13px;line-height:1.15;font-weight:600}.date b{display:block;font:700 21px/1.05 Georgia,Gelasio,serif}
+.date{flex:none;color:#fff;width:50px;border-radius:12px;background:var(--orange);text-align:center;padding:6px 0;font-size:13px;line-height:1.15;font-weight:600}.date b,.top b,.num{font-variant-numeric:lining-nums!important}.date b{display:block;font:700 21px/1.05 "Playfair Display",Georgia,serif}
 .ck{flex:none;width:44px;height:44px;display:grid;place-items:center;margin:0 -8px 0 -10px}
 .ck i{width:24px;height:24px;border:2px solid var(--hot);border-radius:7px;display:grid;place-items:center}.ck[aria-pressed=true] i{background:var(--hot);color:var(--card)}.ck[aria-pressed=false] svg{display:none}.ck svg{width:17px;stroke-width:3.5}
 .bar{height:10px;border-radius:9px;background:var(--track);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:9px;background:var(--hot)}.bar.o i{background:var(--bar2)}
@@ -141,29 +142,38 @@ const ring=(v,l,c)=>`<div><svg viewBox="0 0 100 100" role="img" aria-label="${l}
 function projCard(p,full){const[a,b,t]=steps(p),v=ppct(p),open=t.filter(x=>!x.done).sort(byDue);
  return`<article class="${full?'card':'it'}" ${full?'':'style="display:block"'}><div class="row" style="flex-wrap:nowrap;gap:0"><h3 style="flex:1;overflow-wrap:anywhere">${E(p.title)}</h3>${tools(p)}</div><div class="row">${tag(p.area)}<span class="sub">${E(p.status||'Active')}</span>${p.due&&p.status!=='Done'?cd(0,p.due):''}</div>${bar(v)}<p class="sub">${b?`${a} of ${b} steps done`:'No steps yet'}${!full&&open[0]?`. Next: ${E(open[0].title)}`:''}</p>${full?`${p.notes?`<p style="margin-top:8px;white-space:pre-line;overflow-wrap:anywhere">${E(p.notes)}</p>`:''}<div style="margin-top:8px">${[...open,...t.filter(x=>x.done)].map(taskRow).join('')}</div><button class="link" data-a="add" data-k="task" data-project="${E(p.id)}">Add a step</button>`:''}</article>`}
 
-/* diamonds drawn as a top-down brilliant cut */
-function gem(cx,cy,R,seed){let s=seed,o='';const rnd=()=>(s=(s*16807)%2147483647)/2147483647,C=[97,89,75,57,38,23,100,83].map(l=>`hsl(${gemHue} 40% ${l}%)`),pt=(r,a)=>[(cx+R*r*Math.cos(a)).toFixed(1),(cy+R*r*Math.sin(a)).toFixed(1)].join(),tri=(...p)=>o+=`<path d="M${p.join('L')}Z" fill="${C[Math.floor(rnd()*8)]}"/>`;const n=16,w=Math.PI*2/n,rs=[0,.24,.47,.66,.84,1];
- for(let k=0;k<5;k++)for(let i=0;i<n;i++){const f=k%2?w/2:0,g=(k+1)%2?w/2:0,a=i*w,A=pt(rs[k],a+f),B=pt(rs[k],a+w+f),x=f?a+w:a+w/2,X=pt(rs[k+1],x),Y=pt(rs[k+1],x+w);if(k)tri(A,B,X);tri(B,X,Y)}
- return`<ellipse cx="${cx+R*.12}" cy="${cy+R*1.02}" rx="${R*.85}" ry="${R*.2}" fill="#000" opacity=".28"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#ccc"/>${o}<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#fff" stroke-width="2"/>`}
-const star=(x,y,r)=>`<path d="M${x} ${y-r}Q${x+r*.12} ${y-r*.12} ${x+r} ${y}Q${x+r*.12} ${y+r*.12} ${x} ${y+r}Q${x-r*.12} ${y+r*.12} ${x-r} ${y}Q${x-r*.12} ${y-r*.12} ${x} ${y-r}" fill="#fff"/>`;
-let gemHue=168;const art=()=>`<svg class="art" viewBox="0 0 440 280" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".4"><circle cx="330" cy="130" r="215"/><circle cx="330" cy="130" r="180"/></g>${gem(305,122,92,77)}${gem(172,206,44,1234)}${gem(166,108,28,991)}${star(205,50,20)}${star(412,226,15)}${star(368,42,9)}${star(238,240,9)}</svg>`;
+/* her desk: tablet with her name in script, gold pencil, dumbbell, greenery */
+const star=(x,y,r)=>`<path d="M${x} ${y-r}Q${x+r*.12} ${y-r*.12} ${x+r} ${y}Q${x+r*.12} ${y+r*.12} ${x} ${y+r}Q${x-r*.12} ${y+r*.12} ${x-r} ${y}Q${x-r*.12} ${y-r*.12} ${x} ${y-r}" fill="#d4af37"/>`;
+const leaf=(x,y,a,z=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${z})"><path d="M0 0C-13-12-12-34 0-48C12-34 13-12 0 0" fill="#7f8f6a"/><path d="M0 0C13-12 12-34 0-48Z" fill="#5f704d"/></g>`;
+const plate=(x,h,w)=>`<rect x="${x}" y="${-h/2}" width="${w}" height="${h}" rx="7" fill="#eeb3ba"/><rect x="${x}" y="${h*.12}" width="${w}" height="${h*.38}" rx="7" fill="#cf858f"/><rect x="${x+4}" y="${-h/2+6}" width="4" height="${h*.45}" rx="2" fill="#fff" opacity=".6"/>`;
+const art=()=>{const n=String(me().name||'My day').slice(0,14);return`<svg class="art" viewBox="0 0 440 280" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<circle cx="262" cy="142" r="128" fill="var(--disc)"/><path d="M-1200 246H440V280H-1200Z" fill="var(--desk)"/>
+<ellipse cx="376" cy="249" rx="46" ry="8" fill="#000" opacity=".18"/><path d="M376 190C374 150 378 110 372 62" fill="none" stroke="#5f704d" stroke-width="3.500"/>${leaf(372,72,4)}${leaf(374,104,48)}${leaf(374,112,-46)}${leaf(376,140,52,1.1)}${leaf(376,150,-50,1.1)}${leaf(376,178,40,.9)}
+<path d="M350 180H402C412 205 412 232 398 249H354C340 232 340 205 350 180Z" fill="#fffbf6"/><path d="M384 180H402C412 205 412 232 398 249H376C392 230 394 205 384 180Z" fill="#e9ded2"/><path d="M347 200Q376 207 406 200" fill="none" stroke="#d4af37" stroke-width="3"/>
+<g transform="rotate(-5 220 150)"><rect x="128" y="62" width="206" height="156" rx="15" fill="#000" opacity=".16" transform="translate(7 9)"/><rect x="128" y="62" width="206" height="156" rx="15" fill="#1c1716"/><rect x="138" y="72" width="186" height="136" rx="7" fill="#fffbf6"/><path d="M138 200V79Q138 72 145 72H250Z" fill="#fff" opacity=".7"/>
+<g stroke="#ecdccf" stroke-width="1.500"><path d="M150 138H312M150 158H312M150 178H312"/></g><text x="231" y="125" text-anchor="middle" font-family="Sacramento,Snell Roundhand,cursive" font-size="${n.length>7?Math.round(400/n.length):58}" fill="#8a5257">${E(n)}</text>
+<g fill="none" stroke="#b8901f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M153 149l4 5 8-10M153 169l4 5 8-10"/></g><g stroke="#3a302c" stroke-width="2.500" stroke-linecap="round" fill="none"><path d="M176 152q8-7 14 0t14 0 14 0 14 0 14 0M176 172q8-7 14 0t14 0 14 0 14 0"/></g></g>
+<g transform="translate(338 92) rotate(33)"><rect x="-6" y="0" width="12" height="122" rx="4" fill="#d4af37"/><rect x="1" y="0" width="5" height="122" rx="2" fill="#a9851d"/><path d="M-6 120H6L0 142Z" fill="#f3dcc3"/><path d="M-2.200 134H2.200L0 142Z" fill="#1c1716"/><rect x="-6" y="0" width="12" height="13" rx="4" fill="#eeb3ba"/></g>
+<ellipse cx="150" cy="257" rx="98" ry="9" fill="#000" opacity=".2"/><g transform="translate(150 224)"><rect x="-50" y="-8" width="100" height="16" rx="6" fill="#d4af37"/><rect x="-50" y="1" width="100" height="7" rx="3" fill="#a9851d"/>${plate(-68,64,20)}${plate(-88,46,17)}${plate(48,64,20)}${plate(71,46,17)}</g>
+${star(98,64,17)}${star(410,42,12)}${star(76,104,7)}</svg>`};
 
-/* color looks: diamond hue, then one color per name in LK */
-const LK="bg card card2 line ink soft pink hot orange gold tile edge h1 h2 h3 rule track ring deep bar2".split(' '),LOOKS={
-"Pink diamond":[168,"#36062b","#6f1450","#571040","#c4508f","#fff5fa","#f6c6de","#d91c86","#ff7cc0","#b83a08","#ffc46b","#7d1762","#f0853c","#c3127d","#d3185f","#dc5a08","#a53c78","#3d0730","#a83f7c","#6b0f49","#ff9d4a"],
-"Emerald":[150,"#03251c","#0b4a38","#083a2c","#3f9476","#f2fff9","#bfe6d5","#0b8259","#6fe0b0","#8a6508","#f5d27a","#0d5c45","#d9ae45","#04694a","#0c7d55","#93700f","#2c7a60","#021a13","#2f7a61","#064532","#f0c04f"],
-"Sapphire":[212,"#071a45","#123277","#0d2660","#5480d8","#f4f8ff","#c6d8fb","#2a62dc","#8fb8ff","#a8325f","#ffc2d6","#173f94","#f08bb0","#1746b0","#2c5bd0","#b53a72","#3a62b5","#04112f","#3c62ab","#0e2a68","#ff9dbf"],
-"Lavender":[275,"#2a1548","#4b2a7c","#3b2064","#9b78d6","#fbf7ff","#dccbf7","#8a45d6","#cda6ff","#a83279","#ffc7e6","#5a3394","#ee86c4","#6c35b8","#8d3fc0","#c23f8d","#7651ad","#1c0c33","#7350a8","#41206f","#ff9fd3"],
-"Ruby":[350,"#32050c","#6b0f1f","#520a17","#c4505f","#fff6f4","#f7cbc9","#cf2039","#ff8f96","#8c5a10","#ffd48a","#80142a","#dca04a","#a30f2b","#c21f35","#a8590f","#9c3a49","#230307","#9a3a4a","#6b0f1f","#f2b35a"],
-"Blush (light)":[335,"#fff0f5","#ffffff","#ffe3ed","#e59ab8","#43102b","#7d3c5b","#c2186b","#d63f86","#b8461a","#a3350c","#b0306f","#d9743c","#c2186b","#cf3568","#c9551c","#f3cbdb","#f9d5e2","#f5cfde","#7a0f45","#d8662a"]};
-let look='Pink diamond';
-function wear(n){if(!LOOKS[n])return;look=n;const[h,...c]=LOOKS[n],R=document.documentElement.style;gemHue=h;LK.forEach((k,i)=>R.setProperty('--'+k,c[i]));document.body.style.colorScheme=n.includes('light')?'light':'dark';try{localStorage.lhqLook=n}catch{}}
+/* color looks: hue (unused), then one color per name in LK */
+const LK="bg card card2 line ink soft pink hot orange gold tile edge h1 h2 h3 rule track ring deep bar2 hink nm cta ctk disc desk".split(' '),LOOKS={
+"Signature":[0,"#fffbf6","#ffffff","#fbf1ea","#dfc9bb","#1a1413","#6e5f56","#1a1413","#c9737f","#1a1413","#80620d","#a5566a","#d4af37","#f9dfe0","#f7d7d9","#f3cfc9","#efe2d8","#f1e5db","#f0dfd6","#1a1413","#c49a22","#1a1413","#8a4650","#1a1413","#fffbf6","#fffbf6","#e9c0bd"],
+"Hot pink":[168,"#36062b","#6f1450","#571040","#c4508f","#fff5fa","#f6c6de","#d91c86","#ff7cc0","#b83a08","#ffc46b","#7d1762","#f0853c","#c3127d","#d3185f","#dc5a08","#a53c78","#3d0730","#a83f7c","#6b0f49","#ff9d4a","#ffffff","#ffffff","#ffffff","#6b0f49","#ffffff26","#00000030"],
+"Emerald":[150,"#03251c","#0b4a38","#083a2c","#3f9476","#f2fff9","#bfe6d5","#0b8259","#6fe0b0","#8a6508","#f5d27a","#0d5c45","#d9ae45","#04694a","#0c7d55","#93700f","#2c7a60","#021a13","#2f7a61","#064532","#f0c04f","#ffffff","#ffffff","#ffffff","#064532","#ffffff26","#00000030"],
+"Sapphire":[212,"#071a45","#123277","#0d2660","#5480d8","#f4f8ff","#c6d8fb","#2a62dc","#8fb8ff","#a8325f","#ffc2d6","#173f94","#f08bb0","#1746b0","#2c5bd0","#b53a72","#3a62b5","#04112f","#3c62ab","#0e2a68","#ff9dbf","#ffffff","#ffffff","#ffffff","#0e2a68","#ffffff26","#00000030"],
+"Lavender":[275,"#2a1548","#4b2a7c","#3b2064","#9b78d6","#fbf7ff","#dccbf7","#8a45d6","#cda6ff","#a83279","#ffc7e6","#5a3394","#ee86c4","#6c35b8","#8d3fc0","#c23f8d","#7651ad","#1c0c33","#7350a8","#41206f","#ff9fd3","#ffffff","#ffffff","#ffffff","#41206f","#ffffff26","#00000030"],
+"Ruby":[350,"#32050c","#6b0f1f","#520a17","#c4505f","#fff6f4","#f7cbc9","#cf2039","#ff8f96","#8c5a10","#ffd48a","#80142a","#dca04a","#a30f2b","#c21f35","#a8590f","#9c3a49","#230307","#9a3a4a","#6b0f1f","#f2b35a","#ffffff","#ffffff","#ffffff","#6b0f1f","#ffffff26","#00000030"],
+"Blush (light)":[335,"#fff0f5","#ffffff","#ffe3ed","#e59ab8","#43102b","#7d3c5b","#c2186b","#d63f86","#b8461a","#a3350c","#b0306f","#d9743c","#c2186b","#cf3568","#c9551c","#f3cbdb","#f9d5e2","#f5cfde","#7a0f45","#d8662a","#ffffff","#ffe3ed","#ffffff","#7a0f45","#ffffff26","#00000024"]};
+let look='Signature';
+function wear(n){if(!LOOKS[n])return;look=n;const[,...c]=LOOKS[n],R=document.documentElement.style;LK.forEach((k,i)=>R.setProperty('--'+k,c[i]));document.body.style.colorScheme=n.includes('light')||n==='Signature'?'light':'dark';try{localStorage.lhqSkin=n}catch{}}
 function looks(){$('dlg').innerHTML=`<h2>Pick your colors</h2><div class="looks">${Object.entries(LOOKS).map(([n,[h,...c]])=>{const g=k=>c[LK.indexOf(k)];return`<button data-a="wear" data-v="${n}" aria-pressed="${n===look}"><i>${['h1','orange','card','bg'].map(k=>`<u style="background:${g(k)}"></u>`).join('')}</i>${n}</button>`}).join('')}</div><button class="btn" data-a="close">Done</button>`;if(!$('dlg').open)$('dlg').showModal()}
 
 /* views */
 const V={
 overview(){const s=me(),u=upcoming(),ev=u.find(x=>x.k==='event'),h=habDone(today()),f=all('fund'),g=all('goal'),pr=all('project'),act=pr.filter(p=>p.status!=='Done'),tk=all('task').filter(t=>!t.done&&!t.project).sort(byDue),hr=new Date().getHours(),bills=all('bill');
- return`<section class="hero"><div><h1>${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}${s.name?', '+E(s.name):''}.</h1><p>${nice(today())}. Make room for what matters.</p><div class="row"><button class="btn white" data-a="go" data-v="today">Plan your day</button><button class="btn ghost" data-a="go" data-v="vision">Vision board</button></div></div>${art()}</section>
+ return`<section class="hero"><div><h1>${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}${s.name?`, <em>${E(s.name)}</em>`:''}</h1><p>${nice(today())}. Make room for what matters.</p><div class="row"><button class="btn white" data-a="go" data-v="today">Plan your day</button><button class="btn ghost" data-a="go" data-v="vision">Vision board</button></div></div>${art()}</section>
  <div class="tiles"><button class="tile" data-a="edit" data-k="settings" data-id="settings"><span>Take-home per paycheck</span><span class="num">${s.pay?cash(s.pay):'Add yours'}</span><span>${E(s.pay?(s.freq||'Every 2 weeks'):'Tap to set it up')}</span></button>
  <button class="tile" data-a="go" data-v="money"><span>Monthly bills</span><span class="num">${cash(sum(bills,'amount'))}</span><span>${bills.length?bills.filter(b=>b.paid?.[today().slice(0,7)]).length+' of '+bills.length+' paid this month':'Tap to add bills'}</span></button>
  <button class="tile" data-a="go" data-v="money"><span>Savings balance</span><span class="num">${cash(sum(f,'saved'))}</span><span>${f.length?`${f.length} fund${f.length>1?'s':''}`:'Tap to add a fund'}</span></button>
@@ -241,7 +251,7 @@ $('dlg').addEventListener('submit',async e=>{e.preventDefault();if(!can()||!draf
  if('title'in o&&!o.title){$('f-title').focus();return}
  const file=$('f-file')?.files[0];if(file){btn.forEach(b=>b.disabled=true);try{const r=await assets.upload(await shrink(file));o.photo=r.id}catch(x){btn.forEach(b=>b.disabled=false);toast('That photo could not be added. Try a JPG or PNG.');return}}
  if(k==='task'&&o.project&&!id)o.area=items.get(o.project)?.area||o.area;
- const old=id&&items.get(id);if(old&&k==='settings')o.look=look;if(old){const gone=o.photo&&old.photo;patch(id,o).then(()=>gone&&assets?.delete(gone).catch(()=>{}))}
+ const old=id&&items.get(id);if(old&&k==='settings')o.skin=look;if(old){const gone=o.photo&&old.photo;patch(id,o).then(()=>gone&&assets?.delete(gone).catch(()=>{}))}
  else put(id||col.doc().id,{kind:k,made:Date.now(),...o});
  if(more)open(k,null,{...v,...o,title:'',amount:''});else close()});
 
@@ -249,7 +259,7 @@ const T=$('toast');let tt,toastEnd;function toast(m,undo,after){clearTimeout(tt)
 
 /* taps */
 const A={
-looks,wear:d=>{wear(d.v);render();looks();$('dlg').querySelector('[aria-pressed=true]').focus();if(col&&ready)items.has('settings')?patch('settings',{look:d.v}):put('settings',{kind:'settings',look:d.v,made:Date.now()})},
+looks,wear:d=>{wear(d.v);render();looks();$('dlg').querySelector('[aria-pressed=true]').focus();if(col&&ready)items.has('settings')?patch('settings',{skin:d.v}):put('settings',{kind:'settings',skin:d.v,made:Date.now()})},
 go:d=>{location.hash=d.v},close,
 hide:()=>{hidden=!hidden;try{localStorage.lhqHide=hidden?'1':'0'}catch{}render()},
 area:d=>{area=d.v;render()},done:()=>{showDone=!showDone;render()},
@@ -270,7 +280,7 @@ addEventListener('hashchange',()=>{render();showTab();scrollTo(0,0)});
 setInterval(()=>{if(today()!==shownDay){if(calD===shownDay)calD=today();if(habD===shownDay)habD=today();render();return}for(const s of document.querySelectorAll('[data-ms]')){const t=count(+s.dataset.ms,s.dataset.day);if(s.textContent!==t)s.textContent=t}},20000);
 
 /* start */
-try{wear(localStorage.lhqLook)}catch{}if(!document.body.style.colorScheme)wear(look);
+try{wear(localStorage.lhqSkin)}catch{}if(!document.body.style.colorScheme)wear(look);
 render();showTab();
 const hot=window.claude?.hot,back=d=>{pend=d?.draft||null;if(ready&&pend){open(pend.k,pend.id,pend.v);pend=null}};
 hot?.ready?hot.ready(back):back(hot?.data);
@@ -278,7 +288,7 @@ hot?.ready?hot.ready(back):back(hot?.data);
  try{const[db,user,as]=await Promise.all(['db','user','assets'].map(n=>window.claude?.use?window.claude.use(n):null));const uid=await user?.id();
   if(!db||!uid)return fail('Your saved items can’t open here. Open this page on claude.ai while signed in.');
   assets=as;col=db.collection('data/users/'+uid);
-  col.onSnapshot(s=>{items=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));if(!s.metadata.fromCache){ready=true;clearTimeout(slow);$('msg').textContent='';const w=me().look;if(w&&w!==look)wear(w)}render();if(ready&&pend)back({draft:pend})},()=>{ready=false;fail('The connection was lost. Reload the page to keep going.')});
+  col.onSnapshot(s=>{items=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));if(!s.metadata.fromCache){ready=true;clearTimeout(slow);$('msg').textContent='';const w=me().skin;if(w&&w!==look)wear(w)}render();if(ready&&pend)back({draft:pend})},()=>{ready=false;fail('The connection was lost. Reload the page to keep going.')});
  }catch(e){fail('Something went wrong opening your items. Reload to try again.')}})();
 }
 </script></body></html>
